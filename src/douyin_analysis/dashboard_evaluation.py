@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from douyin_analysis.dashboard_data import ROOT
+from douyin_analysis.dashboard_evaluation_overview import show_overview
 from douyin_analysis.dashboard_segments import MODEL_LABELS
 
 DIRECTORY = ROOT / "reports/evaluation/2026-11-27"
@@ -210,9 +211,11 @@ def show_evaluation() -> None:
     st.caption(
         "评估数据截至 2026-11-27；独立查看三个固定模型，不随页首模型或行为页日期筛选变化。本次接入不重训、不改阈值、不新增测试集评价。"
     )
-    learning, cases, cost, delivery = st.tabs(
-        ["学习曲线", "匿名错误案例", "推理与资源", "报告下载"]
+    overview, learning, cases, cost, delivery = st.tabs(
+        ["评估概况与结论", "学习曲线", "匿名错误案例", "推理与资源", "报告下载"]
     )
+    with overview:
+        show_overview()
     with learning:
         show_learning()
     with cases:

@@ -48,9 +48,30 @@ def test_evaluation_controls_match_archived_results() -> None:
     app.radio[0].set_value("漏报 FN")
     app.selectbox[2].select(1000).run()
     assert not app.exception
-    table = app.dataframe[0].value
+    table = next(
+        element.value for element in app.dataframe if "验证 AP" in element.value.columns
+    )
     assert table.iloc[-1]["验证 AP"] == pytest.approx(0.03932840231904845)
     assert table["训练候选对"].tolist() == [103088, 309267, 618535, 1030893]
     assert any("FN-1" in value.value for value in app.markdown)
     assert not any("FP-1" in value.value for value in app.markdown)
     assert len(app.get("download_button")) == 5
+
+
+def test_overview_counts_and_time_windows() -> None:
+    """概况显示真实窗口分布，负正例守恒，保留测试访问说明。"""
+    from douyin_analysis.dashboard_evaluation_overview import sample_overview
+
+    table = sample_overview()
+    assert table.candidates.tolist() == [1030893, 1061515, 1117324]
+    assert table.positives.tolist() == [2735, 2525, 5175]
+    assert (table.negative + table.positives).equals(table.candidates)
+    assert table.share.sum() == pytest.approx(1)
+    app = AppTest.from_string(
+        "from douyin_analysis.dashboard_evaluation_overview import show_overview\n"
+        + "show_overview()",
+        default_timeout=30,
+    ).run()
+    assert not app.exception
+    assert app.dataframe[0].value["数据集"].tolist() == ["训练", "验证", "既有测试"]
+    assert "新留出集" in app.info[0].value
