@@ -32,7 +32,7 @@
 
 已完成：全量数据校验、保留重复交互与小时频次筛查、Parquet 导出、SQLite 结构化存储、八类探索图表、质量检查及三篇文献调研。
 
-旧去重口径的逻辑回归指标已失效；[当前 LR 对照](reports/lr_baseline_report.md)已在全量保留版本上完成。已实现 24 项基础窗口特征；完整特征体系、深度模型与最终演示尚未完成；固定树模型验证对照已完成，按[项目计划](docs/01_项目执行计划.md)推进。
+旧去重口径的逻辑回归指标已失效；[当前 LR 对照](reports/lr_baseline_report.md)已在全量保留版本上完成。已实现 24 项基础窗口特征；完整特征体系及深度模型未实现，双看板演示已完成；固定树模型验证对照已完成，按[项目计划](docs/01_项目执行计划.md)推进。
 
 ## 数据与指标边界
 
@@ -60,9 +60,10 @@ python3.12 -m venv .venv
 
 `requirements-lock.txt` 记录首批结果生成环境；`pyproject.toml` 声明直接依赖。清洗命令会重建指定项目目录中的工作表和派生文件，SQLite 命令会重建本地分析数据库。原始 CSV 只读。
 
-固定窗口 LR 对照与报告：
+先生成窗口特征，再运行固定窗口 LR 对照与报告（以下命令会写入实验目录，正式存档请保留，建议在独立副本中复现）：
 
 ```bash
+.venv/bin/python -m douyin_analysis.feature_audit --snapshot reports/audits/2026-11-17/data_snapshot.json
 .venv/bin/python -m douyin_analysis.lr_experiment
 .venv/bin/python -m douyin_analysis.experiment_report
 ```
@@ -100,7 +101,7 @@ python3.12 -m venv .venv
 
 ### 树模型准备与候选诊断（2026-11-17）
 
-已完成两组树模型配置及合成测试，并在训练、验证窗口分析候选覆盖。简单热门扩展增益有限；尚未训练真实树模型，也未生成扩展候选模型。详见 [准备与覆盖报告](docs/11_树模型准备与候选覆盖.md)。
+已完成两组树模型配置及合成测试，并在训练、验证窗口分析候选覆盖。该准备阶段发现简单热门扩展增益有限；真实树模型已在下节完成，扩展候选模型未运行。详见 [准备与覆盖报告](docs/11_树模型准备与候选覆盖.md)。
 
 ### 固定树模型验证对照（2026-11-17）
 
@@ -162,3 +163,33 @@ python -m streamlit run scripts/run_dashboard.py --server.address 127.0.0.1 --br
 本轮不调整存档模型、阈值或候选范围，不新增测试集评价；正式结项仍需按带教确认的范围完成核对。第三周已发布周报保留原版，本次材料作为新增补充。
 
 11/28 看板新增“补充评估”专题，提供学习曲线、匿名错误案例、推理资源及两份 PDF 下载；入口位于“模型验证与误差”页面，详见[演示说明](docs/19_双看板使用与演示说明.md)。
+
+## 结项阅读与复现导航（2026-11-30）
+
+优先阅读总结简报，再查看看板的“评估概况与结论”和“结果追溯”。
+本轮仅完善交付，不生成新的模型结果，不代表最终业务验收。
+
+### 仅运行公开看板（不需要原始 CSV）
+
+在全新仓库副本根目录执行：
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dashboard-lock.txt
+.venv/bin/python -m pip install -e '.[dashboard]'
+.venv/bin/python -m streamlit run scripts/run_dashboard.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+```
+
+看板读取仓库的 reports、outputs 和 output/pdf，不需要训练模型或原始用户记录。
+不能只复制入口脚本；缺少汇总或文件校验失败时应恢复对应版本，不能填充模拟结果。
+
+### 从原始数据重新分析
+
+需另行取得授权 CSV，按上文“环境与复现”先清洗、生成数据库与图表、完成数据审计，
+再运行 feature_audit 生成窗口特征，最后进行模型实验。仅安装看板依赖不足以运行完整流程。
+原始CSV只读；派生数据、模型和用户商品样本保留本地。为避免覆盖已发布实验，
+在独立仓库副本中重跑，并记录输入指纹、环境、参数和运行日期。
+树模型及扩展实验的入口与参数分别见 docs/12、docs/15；补充评估见 docs/22。
+
+阅读现有结果不等于重跑；现有实验亦不等于新的独立留出评价。
+云端应用休眠时点击唤醒按钮，等待启动后使用；无须登录。

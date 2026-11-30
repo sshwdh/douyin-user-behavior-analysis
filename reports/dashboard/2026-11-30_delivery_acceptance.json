@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "local_ui": {
+    "home_summary": true,
+    "mobile_width": 390,
+    "mobile_readable_after_reload": true,
+    "source_csv_download": true,
+    "summary_pdf_download_and_hash": true
+  },
+  "empty_selection_simulation": "passed; no observed events message",
+  "pdf_integrity": "both published PDFs verified",
+  "tests_passed": 66,
+  "cloud_current_release": "pending publication",
+  "full_raw_data_rerun": false
+}
