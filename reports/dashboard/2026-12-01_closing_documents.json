@@ -1,0 +1,19 @@
+{
+  "prepared_on": "2026-12-01",
+  "planned_submission": "2026-12-04",
+  "evidence_cutoff": "2026-12-01",
+  "status": "prepared for review; future work is plan only",
+  "visual_review": "all 11 pages rendered with Poppler and reviewed",
+  "files": {
+    "output/pdf/2026-12-04_第四周项目汇报_截至12-01编制版.pdf": {
+      "sha256": "f5e5f0a32e33b8d746202d5e1443616d1b4c4ebd3a0d301b1f4790a50d3f9dc3",
+      "pages": 8,
+      "annotations": 2
+    },
+    "output/pdf/2026-12-04_项目结项简报_截至12-01送审稿.pdf": {
+      "sha256": "70d7ccf58c7cdebdb0c6682c544308a6166860231eb9bcd5f9dbf53734331b3d",
+      "pages": 3,
+      "annotations": 2
+    }
+  }
+}
