@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-01",
+  "source_count": 11,
+  "all_sources_git_tracked": true,
+  "published_pdf_count": 2,
+  "pdf_hashes_match_manifest": true,
+  "source_commit": "992839a03340a7bddf86ae8ed396f93e9bb2b48b",
+  "new_model_experiments": false,
+  "cloud": {
+    "public_access_without_login": true,
+    "version_label": "结项完善版 · 2026-11-30",
+    "home_summary_visible": true,
+    "source_links_visible": 11,
+    "source_csv_download_matches_local": true,
+    "wake_from_sleep": "passed"
+  }
+}
