@@ -1,0 +1,16 @@
+{
+  "checked_on": "2026-12-03",
+  "planned_submission": "2026-12-04",
+  "public_pages_accessible": true,
+  "new_experiments": false,
+  "files": {
+    "2026-12-04_第四周项目汇报_截至12-03提交版.pdf": {
+      "pages": 8,
+      "sha256": "6a58dd3dcf003a875e81762d12d167cc59b8b418043aa98fea600d145848ecc5"
+    },
+    "2026-12-04_项目结项简报_截至12-03送审稿.pdf": {
+      "pages": 3,
+      "sha256": "2e8419eb918abbae3d433b7b9cfa65a1e7615c83b19f20fc545fb0a55613c2ff"
+    }
+  }
+}
